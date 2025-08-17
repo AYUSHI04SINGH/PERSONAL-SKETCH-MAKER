@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch Studio - Online Drawing App</title>
+    <link rel="stylesheet" href="STYLE.CSS">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button class="tool-btn active" data-tool="pen" title="Pen">
+                    ✏️
+                </button>
+                <button class="tool-btn" data-tool="eraser" title="Eraser">
+                    🧹
+                </button>
+                <button class="tool-btn" data-tool="line" title="Line">
+                    📏
+                </button>
+                <button class="tool-btn" data-tool="rectangle" title="Rectangle">
+                    ⬜
+                </button>
+                <button class="tool-btn" data-tool="circle" title="Circle">
+                    ⭕
+                </button>
+                <div class="tool-separator"></div>
+                <button class="tool-btn" id="undoBtn" title="Undo">
+                    ↩️
+                </button>
+                <button class="tool-btn" id="redoBtn" title="Redo">
+                    ↪️
+                </button>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-container">
+                <div class="canvas-header">
+                    <h1 class="canvas-title">Sketch Studio</h1>
+                    <div class="canvas-actions">
+                        <button class="action-btn secondary" id="loadBtn">Load Sketch</button>
+                        <button class="action-btn primary" id="saveBtn">Save Sketch</button>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="drawingCanvas" width="1200" height="800"></canvas>
+                </div>
+            </div>
+
+            <!-- Properties Panel -->
+            <div class="properties-panel">
+                <div class="property-group">
+                    <label class="property-label">Colors</label>
+                    <div class="color-palette">
+                        <div class="color-option active" style="background: #000000" data-color="#000000"></div>
+                        <div class="color-option" style="background: #FF0000" data-color="#FF0000"></div>
+                        <div class="color-option" style="background: #00FF00" data-color="#00FF00"></div>
+                        <div class="color-option" style="background: #0000FF" data-color="#0000FF"></div>
+                        <div class="color-option" style="background: #FFFF00" data-color="#FFFF00"></div>
+                        <div class="color-option" style="background: #FF00FF" data-color="#FF00FF"></div>
+                        <div class="color-option" style="background: #00FFFF" data-color="#00FFFF"></div>
+                        <div class="color-option" style="background: #FFA500" data-color="#FFA500"></div>
+                        <div class="color-option" style="background: #800080" data-color="#800080"></div>
+                        <div class="color-option" style="background: #FFC0CB" data-color="#FFC0CB"></div>
+                        <div class="color-option" style="background: #A52A2A" data-color="#A52A2A"></div>
+                        <div class="color-option" style="background: #808080" data-color="#808080"></div>
+                    </div>
+                    <input type="color" class="custom-color" id="customColor" value="#000000">
+                </div>
+
+                <div class="property-group">
+                    <label class="property-label">Brush Size</label>
+                    <input type="range" class="brush-size-slider" id="brushSize" min="1" max="50" value="5">
+                    <div class="size-preview">
+                        <div class="size-dot" id="sizePreview"></div>
+                    </div>
+                </div>
+
+                <div class="property-group">
+                    <label class="property-label">Opacity</label>
+                    <input type="range" class="brush-size-slider" id="opacity" min="0" max="100" value="100">
+                    <div style="text-align: center; margin-top: 10px; color: #7f8c8d;">
+                        <span id="opacityValue">100</span>%
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Sketches Section -->
+        <div class="saved-section">
+            <div class="saved-header">
+                <h2 class="saved-title">Saved Sketches</h2>
+                <button class="action-btn secondary" id="clearSavedBtn">Clear All</button>
+            </div>
+            <div class="sketches-grid" id="sketchesGrid">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🎨</div>
+                    <p>No saved sketches yet. Create your first masterpiece!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="fileInput" class="file-input" accept="image/*">
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+    <script src="SCRIPT.JS"></script>
+</body>
+</html>
